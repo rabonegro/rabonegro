@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  --vino: #920d20;
+  --rojo: #d52c40;
+  --papel: #efe6da;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0908; color: #fcfaf7; font: 1rem/1.5 "Trebuchet MS", sans-serif; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid #ffcd72; outline-offset: 4px; }
+svg { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.skip { position: absolute; z-index: 2; background: #19130e; padding: .6rem; transform: translateY(-130%); }
+.skip:focus { transform: none; }
+.wrap { width: min(86%, 1280px); margin-inline: auto; }
+.portada { position: relative; isolation: isolate; background: #090807; }
+.portada::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 23%; background: linear-gradient(90deg,#090807,transparent 40%), linear-gradient(180deg,#090807a8,transparent 42%), url("assets/fachada.webp") center 48% / cover; }
+header, nav, .acciones, footer { display: flex; align-items: center; }
+header { justify-content: space-between; padding-block: 1rem; }
+.marca { display: block; width: clamp(110px, 14vw, 185px); height: auto; mix-blend-mode: screen; }
+nav { gap: clamp(20px, 4vw, 64px); font-family: var(--serif); }
+nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: .3em; }
+main { padding-block: clamp(32px, 4.5vw, 76px) clamp(56px, 7vw, 108px); }
+h1, h2 { margin: 0; font-family: var(--serif); font-weight: 400; }
+h1 { font-size: clamp(3rem, 4.9vw, 5.3rem); line-height: 1.03; letter-spacing: -.035em; }
+.intro { max-width: 34ch; margin: 1.8rem 0; font: italic clamp(1.1rem, 1.65vw, 1.4rem)/1.38 var(--serif); }
+.intro::before { content: ""; display: block; width: 5rem; height: 2px; background: var(--rojo); margin-bottom: 1.35rem; }
+.acciones { gap: 1rem; flex-wrap: wrap; }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; padding: .75rem 1.3rem; border-radius: 7px; font: 1rem/1.35 "Trebuchet MS", sans-serif; }
+.rojo { background: var(--vino); }
+.rojo:hover { background: #ad1630; }
+.borde { border: 1px solid #e9ddd0; background: #110c0980; }
+.borde:hover { background: #39291d; }
+#restaurante { position: relative; isolation: isolate; background: var(--papel); color: #1c1713; padding: clamp(42px, 5vw, 80px) 4%; }
+#restaurante::before { content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: 34%; background: url("assets/ganaderia.webp") left center / cover; mask-image: linear-gradient(90deg, black 82%, transparent); }
+.detalle { width: 68%; margin-left: auto; text-align: center; }
+.etiqueta { display: flex; align-items: center; justify-content: center; gap: .75rem; font-size: .82rem; letter-spacing: .24em; text-transform: uppercase; margin: 0 0 .5rem; }
+.etiqueta::before, .etiqueta::after { content: ""; width: clamp(24px, 5vw, 80px); height: 2px; background: var(--rojo); }
+h2 { font-size: clamp(2.4rem, 4vw, 4rem); line-height: 1.12; }
+.descripcion { max-width: 55ch; margin: 1rem auto 2rem; }
+ul { list-style: none; display: flex; margin: 0; padding: 0; }
+li { flex: 1; padding: 0 .6rem; font: clamp(1rem,1.55vw,1.35rem)/1.25 var(--serif); }
+li + li, footer > :not(:first-child) { border-left: 1px solid #a29787; }
+li svg { display: block; margin: 0 auto .65rem; width: 38px; height: 38px; color: #800e19; }
+footer { justify-content: space-between; gap: 1rem; padding-block: 1.7rem; }
+footer .marca { width: clamp(105px,12vw,155px); }
+footer > :not(:first-child) { display: flex; align-items: center; gap: .8rem; padding-left: clamp(12px,3vw,48px); font-family: var(--serif); }
+footer svg { width: 30px; height: 30px; }
+@media (max-width: 740px) {
+  .wrap { width: 90%; }
+  header { align-items: center; }
+  header .marca { width: 88px; }
+  nav { gap: .85rem; font-size: .92rem; }
+  nav a:first-child { display: none; }
+  nav .boton { padding: .6rem .7rem; font-size: .9rem; }
+  .portada::before { inset: 0; background: linear-gradient(90deg,#080705ed,#08070560 70%), linear-gradient(0deg,#080705 0%,transparent 45%), url("assets/fachada.webp") center / cover; }
+  main { padding-block: 3rem; }
+  h1 { font-size: clamp(2.9rem,9vw,4rem); }
+  .acciones { gap: .65rem; }
+  .acciones .boton { padding: .7rem .8rem; font-size: .93rem; }
+  #restaurante { padding: 2.8rem 5%; }
+  #restaurante::before { width: 100%; opacity: .09; background-size: auto 100%; background-repeat: no-repeat; }
+  .detalle { width: 100%; }
+  li { font-size: .98rem; }
+  footer { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem .8rem; }
+  footer > :not(:first-child) { padding: 0; border: 0; margin: 0; font-size: .95rem; }
+}
